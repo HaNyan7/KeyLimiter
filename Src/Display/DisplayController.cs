@@ -1,14 +1,17 @@
 using KeyLimiter.KeyLimit;
 using KeyLimiter.Settings;
+using System.IO;
 using UnityEngine;
 
 namespace KeyLimiter.Display;
 
-// TODO: 폰트 수정, 코드 최적화
+// TODO: 코드 최적화
 internal static class DisplayController
 {
     private static Font interFont;
-    internal static Font InterFont => interFont;
+    private static Font bundledFont;
+
+    internal static Font DisplayFont => bundledFont != null ? bundledFont : interFont;
 
     private static GameObject display;
     private static bool playing;
@@ -20,6 +23,41 @@ internal static class DisplayController
         && scrController.instance.currentState != States.Fail2
         && scrController.instance.currentState != States.Won
         && !scrController.instance.paused;
+
+    internal static void LoadFont(string modDirectory)
+    {
+        var path = Path.Combine(modDirectory, "keylimiter_fonts");
+
+        if (!File.Exists(path))
+        {
+            Debug.LogWarning($"[KeyLimiter] Font bundle was not found: {path}");
+            return;
+        }
+
+        var bundle = AssetBundle.LoadFromFile(path);
+        if (bundle == null)
+        {
+            Debug.LogWarning($"[KeyLimiter] Font bundle could not be loaded: {path}");
+            return;
+        }
+
+        try
+        {
+            const string fontAssetPath = "Assets/Fonts/Pretendard-SemiBold.ttf";
+            bundledFont = bundle.LoadAsset<Font>(fontAssetPath);
+            if (bundledFont == null)
+            {
+                Debug.LogWarning($"[KeyLimiter] Font asset was not found in the bundle: {fontAssetPath}");
+                return;
+            }
+
+            Debug.Log($"[KeyLimiter] Bundled font loaded: {bundledFont.name}");
+        }
+        finally
+        {
+            bundle.Unload(false);
+        }
+    }
 
     internal static void Create()
     {
@@ -36,7 +74,7 @@ internal static class DisplayController
 
     internal static void Play()
     {
-        if (interFont == null)
+        if (DisplayFont == null)
         {
             foreach (var font in Resources.FindObjectsOfTypeAll<Font>())
             {
@@ -97,7 +135,8 @@ internal sealed class DisplayBehaviour : MonoBehaviour
             }
         };
 
-        textStyle.font = DisplayController.InterFont ?? GUI.skin.font;
+        var font = DisplayController.DisplayFont;
+        textStyle.font = font != null ? font : GUI.skin.font;
 
         var text = $"KeyLimit {KeyLimitRuntime.AvailableKeys}";
 

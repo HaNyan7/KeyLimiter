@@ -46,6 +46,10 @@
       <HintPath>$(GameManagedDirectory)\RDTools.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>$(GameManagedDirectory)\UnityEngine.AssetBundleModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>$(GameManagedDirectory)\UnityEngine.CoreModule.dll</HintPath>
       <Private>false</Private>
@@ -101,6 +105,8 @@
     </EmbeddedResource>
     <None Include="Package\Info.json" />
     <None Include="Package\icon.png" />
+    <None Include="Package\keylimiter_fonts" />
+    <None Include="Package\Pretendard-LICENSE.txt" />
     <None Include="README.md" />
     <None Include="LICENSE" />
     <None Include="Repository.json" />

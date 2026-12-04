@@ -50,6 +50,9 @@ try {
 
     Copy-Item -LiteralPath (Join-Path $projectRoot 'Package\Info.json') -Destination $contentDirectory
 
+    Copy-Item -LiteralPath (Join-Path $projectRoot 'Package\keylimiter_fonts') -Destination $contentDirectory
+    Copy-Item -LiteralPath (Join-Path $projectRoot 'Package\Pretendard-LICENSE.txt') -Destination $contentDirectory
+
     $iconPath = Join-Path $projectRoot 'Package\icon.png'
     if (Test-Path -LiteralPath $iconPath) {
         Copy-Item -LiteralPath $iconPath -Destination $contentDirectory

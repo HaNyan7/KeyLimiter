@@ -17,6 +17,7 @@ public static class Main
         harmony = new Harmony(modEntry.Info.Id);
 
         ModSettingsController.Load(modEntry);
+        DisplayController.LoadFont(modEntry.Path);
 
         modEntry.OnToggle = OnToggle;
         modEntry.OnGUI = OnGUI;
