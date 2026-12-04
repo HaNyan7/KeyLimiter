@@ -81,6 +81,7 @@
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Src\Display\DisplayController.cs" />
+    <Compile Include="Src\Display\Patches\DisplayPatches.cs" />
     <Compile Include="Src\KeyLimit\KeyLimitExceededAction.cs" />
     <Compile Include="Src\KeyLimit\KeyLimitRuntime.cs" />
     <Compile Include="Src\KeyLimit\Patches\GameplayPatches.cs" />
