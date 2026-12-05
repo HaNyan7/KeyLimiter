@@ -12,6 +12,9 @@
 *.userosscache
 *.sln.docstates
 
+# Visual Studio Code
+/.vscode/
+
 # JetBrains IDEs
 /.idea/
 /_ReSharper*/
